@@ -1,0 +1,37 @@
+{
+  "name": "reprift",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios",
+    "test": "tsx --test tests/core.test.ts",
+    "typecheck": "tsc --noEmit",
+    "sprites": "tsx scripts/export-sprites.ts",
+    "icons": "tsx scripts/make-icons.ts"
+  },
+  "dependencies": {
+    "expo": "~57.0.0",
+    "expo-constants": "~57.0.0",
+    "expo-file-system": "~57.0.0",
+    "expo-image-picker": "~57.0.0",
+    "expo-linking": "~57.0.0",
+    "expo-router": "~57.0.0",
+    "expo-secure-store": "~57.0.0",
+    "expo-splash-screen": "~57.0.0",
+    "expo-sqlite": "~57.0.0",
+    "expo-status-bar": "~57.0.0",
+    "react": "19.2.3",
+    "react-native": "0.86.0",
+    "react-native-safe-area-context": ">=5.0.0",
+    "react-native-screens": ">=4.0.0",
+    "react-native-svg": ">=15.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.2.0",
+    "tsx": "^4.0.0",
+    "typescript": "~5.9.0"
+  }
+}

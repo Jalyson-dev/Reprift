@@ -1,0 +1,117 @@
+{
+  "quadro": [
+    96,
+    96
+  ],
+  "colunas": 16,
+  "estagios": [
+    "Sedentário",
+    "Iniciante",
+    "Magro em desenvolvimento",
+    "Definido",
+    "Atlético",
+    "Forte",
+    "Musculoso",
+    "Bombado"
+  ],
+  "linhas": [
+    {
+      "linha": 0,
+      "animacao": "parado",
+      "frames": 16,
+      "fps": 4
+    },
+    {
+      "linha": 1,
+      "animacao": "costas",
+      "frames": 16,
+      "fps": 4
+    },
+    {
+      "linha": 2,
+      "animacao": "perfil",
+      "frames": 8,
+      "fps": 3
+    },
+    {
+      "linha": 3,
+      "animacao": "caminhada",
+      "frames": 8,
+      "fps": 8
+    },
+    {
+      "linha": 4,
+      "animacao": "corrida",
+      "frames": 8,
+      "fps": 12
+    },
+    {
+      "linha": 5,
+      "animacao": "pulo",
+      "frames": 8,
+      "fps": 10
+    },
+    {
+      "linha": 6,
+      "animacao": "comemoracao",
+      "frames": 8,
+      "fps": 8
+    },
+    {
+      "linha": 7,
+      "animacao": "subidaNivel",
+      "frames": 16,
+      "fps": 8
+    },
+    {
+      "linha": 8,
+      "animacao": "forca",
+      "frames": 8,
+      "fps": 5
+    },
+    {
+      "linha": 9,
+      "animacao": "agachamento",
+      "frames": 10,
+      "fps": 8
+    },
+    {
+      "linha": 10,
+      "animacao": "supino",
+      "frames": 10,
+      "fps": 8
+    },
+    {
+      "linha": 11,
+      "animacao": "terra",
+      "frames": 10,
+      "fps": 8
+    },
+    {
+      "linha": 12,
+      "animacao": "flexao",
+      "frames": 10,
+      "fps": 8
+    },
+    {
+      "linha": 13,
+      "animacao": "abdominal",
+      "frames": 10,
+      "fps": 8
+    },
+    {
+      "linha": 14,
+      "animacao": "rosca",
+      "frames": 10,
+      "fps": 8
+    },
+    {
+      "linha": 15,
+      "animacao": "desenvolvimento",
+      "frames": 10,
+      "fps": 8
+    }
+  ],
+  "camadas": "Empilhe os PNG de camadas/ em ordem de nome (o número é a ordem z).",
+  "observacao": "O app desenha os personagens em tempo real a partir de src/sprite; estes PNG são a mesma arte exportada."
+}

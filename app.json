@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "RepRift",
+    "slug": "reprift",
+    "scheme": "reprift",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "app.reprift.rpg",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 180, "backgroundColor": "#120e1c" }],
+      ["expo-image-picker", { "photosPermission": "O RepRift usa suas fotos só para o registro privado de progresso.", "cameraPermission": false, "microphonePermission": false }]
+    ]
+  }
+}

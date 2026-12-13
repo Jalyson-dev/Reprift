@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+ios/
+android/
+dist/
+preview/dist/
+preview/routes.ts
+preview/entry.tsx
+*.ipa
+.env

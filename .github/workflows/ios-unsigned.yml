@@ -1,0 +1,43 @@
+name: IPA sem assinatura (para sideload)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Instalar dependências
+        run: |
+          npm install
+          npx expo install --fix
+      - name: Testes
+        run: npm test
+      - name: Checagem de tipos (não bloqueia o IPA)
+        continue-on-error: true
+        run: npm run typecheck
+      - name: Gerar projeto iOS
+        run: npx expo prebuild --platform ios --clean
+      - name: Compilar sem assinatura
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild -workspace RepRift.xcworkspace -scheme RepRift -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee ../xcodebuild.log | grep -E "error:|warning: Run script|BUILD" || { tail -80 ../xcodebuild.log; exit 1; }
+      - name: Empacotar IPA
+        run: |
+          mkdir Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/RepRift.app Payload/
+          zip -qry RepRift-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: RepRift-ipa, path: RepRift-unsigned.ipa }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: log-de-compilacao, path: xcodebuild.log }
